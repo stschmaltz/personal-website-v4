@@ -1,6 +1,13 @@
 import { Link } from "react-router-dom";
 
-const INTERESTS = [
+type Interest = {
+  title: string;
+  description: string;
+  emoji: string;
+  link?: { to: string; label: string };
+};
+
+const INTERESTS: Interest[] = [
   {
     title: "Snowboarding",
     description:
@@ -36,6 +43,7 @@ const INTERESTS = [
     description:
       "Always digging for something new. I listen to a bit of everything, so if you have a recommendation, send it my way.",
     emoji: "🎵",
+    link: { to: "/concerts", label: "Every concert I've seen" },
   },
 ];
 
@@ -78,6 +86,14 @@ export default function PersonalPage() {
                 <p className="mt-3 text-sm leading-relaxed text-silver">
                   {interest.description}
                 </p>
+                {interest.link && (
+                  <Link
+                    to={interest.link.to}
+                    className="mt-3 inline-block text-sm font-semibold text-frost transition-colors hover:text-moonlight"
+                  >
+                    {interest.link.label} →
+                  </Link>
+                )}
               </div>
             ))}
           </div>

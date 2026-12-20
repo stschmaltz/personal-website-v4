@@ -6,6 +6,7 @@ import Footer from "./components/Footer";
 import HomePage from "./pages/HomePage";
 import ResumePage from "./pages/ResumePage";
 import PersonalPage from "./pages/PersonalPage";
+import ConcertsPage from "./pages/ConcertsPage";
 
 function ScrollManager() {
   const { pathname, hash } = useLocation();
@@ -40,6 +41,7 @@ export default function App() {
           <Route path="/" element={<HomePage />} />
           <Route path="/resume" element={<ResumePage />} />
           <Route path="/personal" element={<PersonalPage />} />
+          <Route path="/concerts" element={<ConcertsPage />} />
         </Routes>
       </main>
       <Footer />
